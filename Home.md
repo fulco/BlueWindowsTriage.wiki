@@ -1,4 +1,4 @@
-# BlueWindowsTriage Wiki
+# Blue Windows Triage Wiki
 
 ## Overview
 The `BlueWindowsTriage` script is a PowerShell tool designed to perform rapid initial data collection on a potentially breached Windows system. It automates the process of gathering crucial information during the early stages of an incident response process, focusing on security, efficiency, and speed.
@@ -53,14 +53,23 @@ The script performs the following steps to collect relevant data from the target
 
 16. **Windows Timeline**: Collects Windows Timeline data by exporting the relevant registry key and copying the `ActivitiesCache.db` files. Windows Timeline keeps track of user activities and can help in reconstructing user actions.
     - *Incident Response Use*: Windows Timeline analysis helps reconstruct user activities and actions taken on the system. It provides a chronological view of the user's interactions, which can be valuable for understanding the attacker's movements and identifying any suspicious activities.
+	
+17. **Scheduled Tasks**: Collects information about scheduled tasks including their names, paths, states, and actions.
+   - *Incident Response Use*: Helps identify any malicious or unauthorized tasks scheduled to run at specified intervals, which can be leveraged by the attacker to maintain persistence.
+   
+18. **Service Information**: Gathers detailed information about system services, including their status, start type, and configuration.
+   - *Incident Response Use*: Enables responders to pinpoint any suspicious or unauthorized services that may have been introduced by the attacker.
+   
+19. **Browser Cookies**: Collects browser cookies from Chrome, Firefox, and Microsoft Edge for further analysis.
+   - *Incident Response Use*: Browser cookies can help track user sessions and identify malicious session hijacking or tracking.
 
-17. **File Hashing**: Calculates hash values (SHA-256) of collected files and stores them in a CSV file. File hashes enable integrity verification and facilitate further analysis and comparison with known malware signatures.
+20. **File Hashing**: Calculates hash values (SHA-256) of collected files and stores them in a CSV file. File hashes enable integrity verification and facilitate further analysis and comparison with known malware signatures.
     - *Incident Response Use*: File hashing allows responders to verify the integrity of collected files and compare them against known malware signatures. It helps identify any malicious files or artifacts associated with the incident and aids in malware analysis and threat intelligence sharing.
 
-18. **Logging**: Includes logging functionality to record the script's actions, timestamps, and any encountered errors. The log file is saved as `script_log.txt` in the output directory.
+21. **Logging**: Includes logging functionality to record the script's actions, timestamps, and any encountered errors. The log file is saved as `script_log.txt` in the output directory.
     - *Incident Response Use*: Logging provides a detailed record of the script's execution, including timestamps and any errors encountered. It helps maintain an audit trail of the data collection process and facilitates troubleshooting and quality assurance.
 
-19. **Output Compression**: Compresses the output directory into a ZIP file for easy transfer and removes the original directory to save space.
+22. **Output Compression**: Compresses the output directory into a ZIP file for easy transfer and removes the original directory to save space.
     - *Incident Response Use*: Output compression ensures the collected data is packaged into a single, portable file for easy transfer to a secure analysis environment. It helps maintain the integrity and confidentiality of the collected evidence during the transfer process.
 
 ## Output and Analysis
