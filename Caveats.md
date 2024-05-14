@@ -35,6 +35,8 @@
 # Script Modifications
    - The script may require modifications or customization based on the specific environment and incident response requirements.
    - Carefully review and test any modifications made to the script to ensure they function as intended and do not introduce unintended side effects.
+   - The script collects scheduled tasks and service information. Modifications may be required if scheduled tasks or services have non-standard configurations.
+   - Browser cookie data collection is included in the script. Make sure browser cookie paths are correct for the target environments.
 
 # Legal and Ethical Considerations
    - Collecting user data and artifacts may have legal and ethical implications.
