@@ -98,8 +98,9 @@ After the script finishes execution, the output directory is compressed into a Z
    - Familiarize yourself with the file and folder paths used by the script. Modify paths as needed for custom environments.
 
 2. **Execution**: 
-   - Run the script from an elevated PowerShell console.
-   - Monitor the script's progress and check the log file for any errors or issues encountered during execution.
+   - Run the script from an elevated Command prompt.
+`powershell -ExecutionPolicy Bypass .\BlueWindowsTriage.ps1`
+   - Monitor the script's progress and check the log files for any errors or issues encountered during execution.
    - Be prepared for potential large data volumes, which may require significant disk space and extended execution time.
 
 3. **Post-Execution**:
